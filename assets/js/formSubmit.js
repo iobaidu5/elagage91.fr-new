@@ -7,7 +7,7 @@
 
 // Resolve the redirect against the site's own base (this script lives at
 // <base>assets/js/formSubmit.js), not the domain root: the site is also
-// served from a sub-path (GitHub Pages preview), where "/message-envoye"
+// served from a sub-path (GitHub Pages preview), where "/message-envoye.html"
 // would leave the site.
 var SITE_BASE = ((document.currentScript && document.currentScript.src) || "")
   .replace(/assets\/js\/formSubmit\.js.*$/, "") || "/";

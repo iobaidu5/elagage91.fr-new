@@ -18,12 +18,14 @@
   <link rel="stylesheet" href="assets/ressources/font-awesome/css/font-awesome.min.css" media="print" onload="this.media='all'">
   <noscript><link rel="stylesheet" href="assets/ressources/font-awesome/css/font-awesome.min.css"></noscript>
   
-  <script async src="https://www.googletagmanager.com/gtag/js?id="></script>
+  <!-- Global site tag (gtag.js) - Google Analytics -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=UA-200012885-1"></script>
   <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-    gtag('config', '');
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'UA-200012885-1');
   </script>
   
 
@@ -70,7 +72,7 @@
 		<div class="container">
 			<div class="row">
 				<div class="col-sm-2">
-					<a href="index.html"><span class="lognom">Arborescence</span></a>
+					<a href="./index.html"><span class="lognom">Arborescence</span></a>
 				</div>
 				<div class="col-sm-4 text-left">
 					<div class="contact">
@@ -100,7 +102,7 @@
 			</div>
 			<div class="row">
 				<div class="col-sm-3 hidden-xs">
-					<a href="index.html"><img src="img/logo.png" alt="logo"></a>
+					<a href="./index.html"><img src="img/logo.png" alt="logo"></a>
 				</div>
 				<div class="col-sm-8 text-center">
 					<nav>
@@ -114,12 +116,12 @@
 						</div>
 						<div class="collapse navbar-collapse" id="bs-example-navbar-collapse-1">
 							<ul>
-								<li><a class="active" href="index.html">Accueil</a></li>
-								<li><a class="" href="notre-entreprise.html">Notre entreprise</a></li>
-								<li><a class="" href="nos-services.html">Nos services</a></li>
-								<li><a class="" href="nos-realisations.html">Nos réalisations</a></li>
-								<li><a class="" href="contact.html">Contact</a></li>
-								<li><a class="" href="devis.html">Devis</a></li>
+								<li><a class="active" href="./index.html">Accueil</a></li>
+								<li><a class="" href="./notre-entreprise.html">Notre entreprise</a></li>
+								<li><a class="" href="./nos-services.html">Nos services</a></li>
+								<li><a class="" href="./nos-realisations.html">Nos réalisations</a></li>
+								<li><a class="" href="./contact.html">Contact</a></li>
+								<li><a class="" href="./devis.html">Devis</a></li>
 							</ul>
 						</div>
 					</nav>
@@ -142,11 +144,11 @@
 				<h1 class="wow fadeIn" data-wow-duration="1.5s" data-wow-delay="1s" title="Arborescence : Société d&#x27;élagage dans le 91"><span>Arborescence :<br> Société d'élagage dans le 91</span></h1>
 
 				<div class="cta-bandeau">
-					<a href="devis.html" class="button1 cta wow fadeInUp" data-wow-duration="1.5s" data-wow-delay="1.8s">
+					<a href="./devis.html" class="button1 cta wow fadeInUp" data-wow-duration="1.5s" data-wow-delay="1.8s">
 						<span class="txt">Devis gratuit</span>
 						<i class="fa fa-envelope"></i>
 					</a>
-					<a href="nos-services.html" class="button1 style2 cta wow fadeInUp" data-wow-duration="1.5s" data-wow-delay="2.1s">
+					<a href="./nos-services.html" class="button1 style2 cta wow fadeInUp" data-wow-duration="1.5s" data-wow-delay="2.1s">
 						<span class="txt">Nos services</span>
 						<i class="fa fa-arrow-right"></i>
 					</a>
@@ -198,9 +200,9 @@
 		<div class="row">
 			<div class="col-sm-12">
 				<form class="form contact_content-form" id="contactForm" method="post" action="https://jgviaboye9.execute-api.eu-west-3.amazonaws.com/prod/notify" data-generated="site2jekyll">
-      <input type="hidden" name="redirectUrl" value="/message-envoye.html" />
+      <input type="hidden" name="redirectUrl" value="/message-envoye" />
       <input type="hidden" name="type" value="contact" />
-      <input type="hidden" name="website" value="https://www.elagage91.fr/" />
+      <input type="hidden" name="website" value="312" />
       <input type="hidden" name="lang" value="fr" />
       <input type="hidden" name="firstName" value="" />
       <input type="hidden" name="key" value="6LeIxAcTAAAAAGG-vFI1TnRWxMZNFuojJ4WifJWe" />
@@ -248,12 +250,6 @@
             </select>
          </div>
       </div>
-      <div class="col-md-12 col-sm-12 text-center">
-         <button type="submit" class="button2 btn-form">
-            <span class="txt">Envoyer</span>
-         </button>
-      </div>
-
       <div class="col-sm-12">
          
 <div class="form-consent">
@@ -270,6 +266,12 @@
   <div id="contact-form-response" class="form-response" role="alert" aria-live="polite"></div>
 </div>
 
+      </div>
+
+      <div class="col-md-12 col-sm-12 text-center">
+         <button type="submit" class="button2 btn-form">
+            <span class="txt">Envoyer</span>
+         </button>
       </div>
 
    </div>
@@ -401,8 +403,8 @@
 				<div class="separator1"></div>
 			</div>
 		</div>
-		<div class="row">
-			<div class="col-md-4">
+		<div class="row services-cards">
+			<div class="col-sm-6 col-md-4">
 				<div class="box1 bgPrimary text-color">
 					<div class="nopadding2">
 						<h3 title="Travaux d’élagage">Travaux d’élagage</h3>
@@ -416,13 +418,13 @@
 						</ul>
 					</div>
 					<div class="text-center" style="padding-bottom:0px!important">
-						<a href="notre-entreprise.html" class="button1">
+						<a href="./notre-entreprise.html" class="button1">
 							<span class="txt">En savoir +</span>
 						</a>
 					</div>
 				</div>
 			</div>
-			<div class="col-md-4">
+			<div class="col-sm-6 col-md-4">
 				<div class="box1 bgwhite">
 					<h3 title="Démontage/Abattage">Démontage/Abattage</h3>
 
@@ -430,13 +432,13 @@
 						Dans ce cas, l’arbre sera démonté branche par branche, du bas vers le haut, jusqu’à ce qu’il n’y ait que la tête à couper. Une fois dépourvu de branches, l’arbre ne présente plus qu’un fût. Il sera alors tronçonné en billots du haut vers le bas, jusqu’à obtenir une hauteur de tronc raisonnable pour pouvoir l’abattre.<br>
 						Un système de rétention est également installé quand la situation est nécessaire ( maison située en dessous , massifs , réseaux aériens ..) L'entreprise Arborescence va jusqu'à mettre en place une tyrolienne afin que les sections coupées arrivent directement en " zone sur" dans les cas extrêmes.</p>
 					<div class="text-center">
-						<a href="nos-services.html" class="button1">
+						<a href="./nos-services.html" class="button1">
 							<span class="txt">En savoir +</span>
 						</a>
 					</div>
 				</div>
 			</div>
-			<div class="col-md-4">
+			<div class="col-sm-6 col-md-4">
 				<div class="box1 bgTertiary text-color">
 					<div class="nopadding2">
 						<h3 title="Rognage">Rognage</h3>
@@ -444,48 +446,46 @@
 						<p>Une fois l'opération d'abattage effectuée , une nouvelle complication peut se poser , la souche.. Que faire ? Sachant qu'une souche selon son diamètre, pourra mettre plusieurs dizaines d'années à se détruire, l 'étape du dessouchage est donc à envisager.Arborescence étant un spécialiste dans ce domaine , nous vous proposons le rognage de vos souches afin de pouvoir continuer à profiter de votre jardin sans encombrement.Cette opération est également importante pour des raisons de sécurité, car elle facilite le passage des véhicules et des usagers.Le rognage de souche permet aussi de limiter la propagation de champignons lignivore se développant sur de vieilles souches.</p>
 					</div>
 					<div class="text-center">
-						<a href="tarifs.html" class="button1">
+						<a href="./tarifs.html" class="button1">
 							<span class="txt">En savoir +</span>
 						</a>
 					</div>
 				</div>
 			</div>
-		</div>
-		<div class="row">
-			<div class="col-sm-4">
+			<div class="col-sm-6 col-md-4">
 				<div class="box1 bgwhite">
 					<h3 title="Haies">Haies</h3>
 					<div class="nopadding3">
 						<p>Arborescence effectue également la taille de vos haies & arbustes afin de maintenir l'entretien et l'élégance de votre jardin.Cette opération étant répétitive nous pouvons également mettre en place un contrat afin que vous ne vous souciez plus des périodes pour programmer vos travaux car nous le faison pour vous ! Petit plus de faire intervenir Arborescence pour vos haies , cette intervention faisant partie du service à la personne nous vous faisons bénéficier de 50% de réduction d'impôts ( payable également en CESU). N’hésitez pas à nous contacter pour plus de renseignements à ce sujet.</p>
 					</div>
 					<div class="text-center">
-						<a href="nos-services.html" class="button1">
+						<a href="./nos-services.html" class="button1">
 							<span class="txt">En savoir +</span>
 						</a>
 					</div>
 				</div>
 			</div>
-			<div class="col-sm-4">
+			<div class="col-sm-6 col-md-4">
 				<div class="box1 bgTertiary text-color">
 					<h3 title="Chenilles processionnaires">Chenilles processionnaires</h3>
 					<div class="nopadding3">
 						<p>Les chenilles processionnaires représentent une menace pour certains types d'arbres ( pins & cèdre), mais peuvent causer aussi des troubles cutanés, des problèmes respiratoires et voire des réactions allergiques plus graves telles que les œdèmes de Quincke. Voilà pourquoi il est indispensable de les combattre. La société Arborescence est poseur certifié de pièges écologiques dans le département de l'essonne par le leader des pièges en france, la mésange verte ( https://www.lamesangeverte.com/fr). Vous pouvez ainsi sans vous mettre en danger nous confier cette mission délicate.</p>
 					</div>
 					<div class="text-center">
-						<a href="nos-realisations.html" class="button1">
+						<a href="./nos-realisations.html" class="button1">
 							<span class="txt">En savoir +</span>
 						</a>
 					</div>
 				</div>
 			</div>
-			<div class="col-sm-4">
+			<div class="col-sm-6 col-md-4">
 				<div class="box1 bgwhite">
 					<h3 title="Livraison de paillage / BRF">Livraison de paillage / BRF</h3>
 					<div class="nopadding3">
 						<p>BRF est un acronyme qui signifie Bois Raméal Fragmenté. Cette matière est obtenue par l'action de broyage de jeune rameaux. Notre société utilisant principalement le broyage de végétaux afin de pouvoir évacuer les coupes effectuées sur ses chantiers , nous pouvons également vous livrer du paillage en fonction de vos besoins. Étalé sur le sol en une couche suffisante (environ 4 à 5 cm) le mulch permet ainsi de constituer une activité microbienne du sol excessivement riche. Votre sol deviendra un véritable abri et un garde-manger pour de nombreuses formes de vie de tout genre : microorganismes, insectes, petits mammifères, oiseaux mais aussi, bactéries et divers champignons.</p>
 					</div>
 					<div class="text-center">
-						<a href="contact.html" class="button1">
+						<a href="./contact.html" class="button1">
 							<span class="txt">En savoir +</span>
 						</a>
 					</div>
@@ -565,36 +565,33 @@
 				</p>
 			</div>
 		</div>
-		<div class="row ">
-			<div class="col-sm-5 col-md-4">
+		<div class="row avantages-cards">
+			<div class="col-sm-12 col-md-4">
 				<div class="card text-center">
 					<h3 title="Le développement et l’aménagement paysager en phase avec l’environnement">Le développement et l’aménagement paysager en phase avec l’environnement</h3>
 					<p>
 						Nos prestations et nos services impliquent évidemment une transformation et une modification des paysages. Notez toutefois que nous intervenons et agissons toujours dans l’intérêt de nos clients et de l’environnement. Par exemple, lorsque nous réalisons une mission d’élagage dans le 91, nous faisons toujours en sorte de sauvegarder la santé de l’arbre. <strong>Ces objectifs poussent notre équipe de professionnels en aménagement paysager à toujours donner le meilleur d’elle-même au quotidien</strong>. Nous évitons ainsi d’impacter négativement l’environnement par nos actions, qu’il s’agisse d’un entretien, d’une construction ou lorsque nous faisons usage des outils de jardinage et d’aménagement paysager.
 					</p>
-					<br><br>
 				</div>
 			</div>
 			<div class="separator1 visible-xs"></div>
-			<div class="col-sm-5 col-md-4">
+			<div class="col-sm-12 col-md-4">
 				<div class="card text-center">
 					<h3 title="La qualité et la satisfaction client toujours prioritaires">La qualité et la satisfaction client toujours prioritaires</h3>
 					<p>
 						On n’atteint pas la notoriété et on n’obtient pas la confiance de ses clients sans fournir des prestations de qualité et professionnelles. Pour obtenir ce soutien et cette foi en nos capacités de la part de notre clientèle dans le 91, nous avons toujours priorisé l’entière satisfaction de notre clientèle dans nos activités en répondant favorablement à leurs requêtes. Nous proposons des services de qualitatifs et offrons un espace vert aux normes et adapté aux attentes de notre clientèle.
 					</p>
-					<br><br><br>
-					<a href="devis.html" class="button2" style="margin-top:28px;">
+					<a href="./devis.html" class="button2">
 						<span class="txt">Demandez un devis</span>
 					</a>
 				</div>
 			</div>
 			<div class="separator1 visible-xs"></div>
-			<div class="col-sm-5 col-md-4">
+			<div class="col-sm-12 col-md-4">
 				<div class="card text-center">
 					<h3 title="Le perfectionnement interne">Le perfectionnement interne</h3>
 					<p>Pour le respect de l’environnement, l’amélioration de nos modes d’opération et notre efficacité, l’entreprise Arborescence suit de près toutes les nouvelles techniques et technologies servant à optimiser tous les travaux liés aux aménagements extérieurs et à l’entretien des espaces verts. Nous savons que le progrès est une quête perpétuelle pour plaire à notre clientèle. C’est pourquoi nous mettons tout en œuvre pour que nos équipes et collaborateurs soient toujours opérationnels et au fait des avancées technologies et méthodologiques, <strong>notamment concernant l’élagage et les autres prestations utiles à notre métier dans le 91.</strong></p>
-					<br>
-					<a href="contact.html" class="button2">
+					<a href="./contact.html" class="button2">
 						<span class="txt">Contactez-nous</span>
 					</a>
 				</div>
@@ -653,7 +650,7 @@
 				<p>Arborescence vous propose ses services en aménagement paysager, entretien et pour vos travaux d’élagage dans le 91 et ses environs. Nous intervenons aussi à travers la région d’Île-de-France pour vos divers projets. N’hésitez pas à prendre contact avec notre équipe.</p>
 				<p>Pour une demande de devis, ou plus d’information, vous pouvez utiliser le formulaire en ligne disponible ci-dessous. <strong>Notre équipe prendra contact avec vous dans les meilleurs délais.</strong></p>
 				<div class="text-center">
-					<a href="devis.html" class="button2">
+					<a href="./devis.html" class="button2">
 						<span class="txt">Demandez un devis</span>
 					</a>
 				</div>
@@ -674,12 +671,12 @@
 			<div class="col-sm-3">
 				<h2 title="Plan du site">Plan du site</h2>
 				<ul>
-					<li><a href="index.html">Élagage 91</a></li>
-					<li><a href="notre-entreprise.html">Notre entreprise</a></li>
-					<li><a href="nos-services.html">Nos services</a></li>
-					<li><a href="nos-realisations.html">Nos réalisations</a></li>
-					<li><a href="contact.html">Contact</a></li>
-					<li><a href="demontage-arbre-retention.html">Démontage arbre par rétention</a></li>
+					<li><a href="./index.html">Élagage 91</a></li>
+					<li><a href="./notre-entreprise.html">Notre entreprise</a></li>
+					<li><a href="./nos-services.html">Nos services</a></li>
+					<li><a href="./nos-realisations.html">Nos réalisations</a></li>
+					<li><a href="./contact.html">Contact</a></li>
+					<li><a href="./demontage-arbre-retention.html">Démontage arbre par rétention</a></li>
 				</ul>
 			</div>
 
@@ -693,34 +690,34 @@
 			<div class="col-sm-3">
 				<h2 title="Notre zone d&#x27;intervention">Notre zone d'intervention</h2>
 				<ul>
-					<li><a href="elagage-brunoy.html">Élagage Brunoy</a></li>
-					<li><a href="elagage-savigny-sur-orge.html">Élagage Savigny-sur-Orge</a></li>
-					<li><a href="elagage-saint-pierre-du-perray.html">Élagage Saint-Pierre-du-Perray</a></li>
-					<li><a href="elagage-mennecy.html">Élagage Mennecy</a></li>
-					<li><a href="elagage-soisy-sur-seine.html">Élagage Soisy-sur-Seine</a></li>
-					<li><a href="debroussaillage-itteville.html">Débroussaillage Itteville</a></li>
-					<li><a href="debroussaillage-cerny.html">Débroussaillage Cerny</a></li>
-					<li><a href="debroussaillage-etampes.html">Débroussaillage Étampes</a></li>
-					<li><a href="debroussaillage-dourdan.html">Débroussaillage Dourdan</a></li>
-					<li><a href="debroussaillage-chamarande.html">Débroussaillage Chamarande</a></li>
-					<li><a href="debroussaillage-mereville.html">Débroussaillage Méréville</a></li>
-					<li><a href="debroussaillage-arpajon.html">Débroussaillage Arpajon</a></li>
-					<li><a href="debroussaillage-vert-le-grand.html">Débroussaillage Vert Le Grand</a></li>
-					<li><a href="debroussaillage-etrechy.html">Débroussaillage Etrechy</a></li>
-					<li><a href="debroussaillage-bondoufle.html">Débroussaillage Bondoufle</a></li>
-					<li><a href="debroussaillage-bretigny-sur-orge.html">Débroussaillage Brétigny-sur-Orge</a></li>
-					<li><a href="debroussaillage-saint-michel-sur-orge.html">Débroussaillage Saint-Michel-sur-Orge</a></li>
-					<li><a href="debroussaillage-morigny-champigny.html">Débroussaillage Morigny-Champigny</a></li>
-					<li><a href="debroussaillage-sainte-genevieve-des-bois.html">Débroussaillage Sainte-Genviève-des-Bois</a></li>
-					<li><a href="debroussaillage-saint-vrain.html">Débroussaillage Saint Vrain</a></li>
-					<li><a href="debroussaillage-saclas.html">Débroussaillage Saclas</a></li>
-					<li><a href="debroussaillage-la-ferte-alais.html">Débroussaillage La Ferté Alais</a></li>
-					<li><a href="rognage-de-souche.html">Rognage de souche d'Arbre 91</a></li>
-					<li><a href="abattage-arbres-91.html">Abattage d'arbres 91</a></li>
-					<li><a href="abattage-arbres-arpajon.html">Abattage d'arbres Arpajon</a></li>
-					<li><a href="abattage-arbres-etampes.html">Abattage d'arbres Étampes</a></li>
-					<li><a href="abattage-arbres-dourdan.html">Abattage d'arbres Dourdan</a></li>
-					<li><a href="abattage-arbres-etrechy.html">Abattage d'arbres Étrechy</a></li>
+					<li><a href="./elagage-brunoy.html">Élagage Brunoy</a></li>
+					<li><a href="./elagage-savigny-sur-orge.html">Élagage Savigny-sur-Orge</a></li>
+					<li><a href="./elagage-saint-pierre-du-perray.html">Élagage Saint-Pierre-du-Perray</a></li>
+					<li><a href="./elagage-mennecy.html">Élagage Mennecy</a></li>
+					<li><a href="./elagage-soisy-sur-seine.html">Élagage Soisy-sur-Seine</a></li>
+					<li><a href="./debroussaillage-itteville.html">Débroussaillage Itteville</a></li>
+					<li><a href="./debroussaillage-cerny.html">Débroussaillage Cerny</a></li>
+					<li><a href="./debroussaillage-etampes.html">Débroussaillage Étampes</a></li>
+					<li><a href="./debroussaillage-dourdan.html">Débroussaillage Dourdan</a></li>
+					<li><a href="./debroussaillage-chamarande.html">Débroussaillage Chamarande</a></li>
+					<li><a href="./debroussaillage-mereville.html">Débroussaillage Méréville</a></li>
+					<li><a href="./debroussaillage-arpajon.html">Débroussaillage Arpajon</a></li>
+					<li><a href="./debroussaillage-vert-le-grand.html">Débroussaillage Vert Le Grand</a></li>
+					<li><a href="./debroussaillage-etrechy.html">Débroussaillage Etrechy</a></li>
+					<li><a href="./debroussaillage-bondoufle.html">Débroussaillage Bondoufle</a></li>
+					<li><a href="./debroussaillage-bretigny-sur-orge.html">Débroussaillage Brétigny-sur-Orge</a></li>
+					<li><a href="./debroussaillage-saint-michel-sur-orge.html">Débroussaillage Saint-Michel-sur-Orge</a></li>
+					<li><a href="./debroussaillage-morigny-champigny.html">Débroussaillage Morigny-Champigny</a></li>
+					<li><a href="./debroussaillage-sainte-genevieve-des-bois.html">Débroussaillage Sainte-Genviève-des-Bois</a></li>
+					<li><a href="./debroussaillage-saint-vrain.html">Débroussaillage Saint Vrain</a></li>
+					<li><a href="./debroussaillage-saclas.html">Débroussaillage Saclas</a></li>
+					<li><a href="./debroussaillage-la-ferte-alais.html">Débroussaillage La Ferté Alais</a></li>
+					<li><a href="./rognage-de-souche.html">Rognage de souche d'Arbre 91</a></li>
+					<li><a href="./abattage-arbres-91.html">Abattage d'arbres 91</a></li>
+					<li><a href="./abattage-arbres-arpajon.html">Abattage d'arbres Arpajon</a></li>
+					<li><a href="./abattage-arbres-etampes.html">Abattage d'arbres Étampes</a></li>
+					<li><a href="./abattage-arbres-dourdan.html">Abattage d'arbres Dourdan</a></li>
+					<li><a href="./abattage-arbres-etrechy.html">Abattage d'arbres Étrechy</a></li>
 				</ul>
 			</div>
 
@@ -824,7 +821,7 @@
 <script type="text/javascript">
 	var conf_name = "elagage91.fr";
 	var conf_email = "nicolas.arboriste@gmail.com";
-	var modal_rgpd = '<div class="modal fade" id="modal-rgpd" tabindex="-1" role="dialog" aria-labelledby="myModalLabel">' +
+	var modal_rgpd = '<div class="modal fade" id="modal-rgpd" tabindex="-1" role="dialog" aria-label="Protection des données personnelles">' +
 		'        <div class="modal-dialog" role="document">' +
 		'            <div class="modal-content">' +
 		'                <div class="modal-body">' +
@@ -845,10 +842,14 @@
 		'            </div>' +
 		'        </div>' +
 		'    </div>';
+	// (i) link after each consent line; the pop-up itself goes ONCE at the end
+	// of <body>: inside a form it inherited the form's styles (and a page with
+	// two forms got two #modal-rgpd)
 	$(document).ready(function() {
-		$(".info-rgpd label").after(function() {
-			return '&nbsp;<a href="#" data-toggle="modal" data-target="#modal-rgpd"><i class="fa fa-info-circle"></i></a>' + modal_rgpd;
-		});
+		var $labels = $(".info-rgpd label");
+		if (!$labels.length) { return; }
+		$labels.after('&nbsp;<a href="#" class="info-rgpd-link" data-toggle="modal" data-target="#modal-rgpd" title="Protection des données" aria-label="Protection des données"><i class="fa fa-info-circle"></i></a>');
+		$("body").append(modal_rgpd);
 	});
 </script>
 

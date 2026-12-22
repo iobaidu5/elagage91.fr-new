@@ -29,8 +29,9 @@
   .menu .header1 .logo img { max-width: 100px; }
 }
 
-/* ---- mobile header: logo left, hamburger right, tidy dropdown ---- */
-@media (max-width: 767px) {
+/* ---- mobile header: logo left, hamburger right, tidy dropdown
+   (phones AND tablets up to 991px: client request) ---- */
+@media (max-width: 991px) {
   .menu { padding: 10px 0; min-height: 0; }
   .menu .header1 { position: relative; }
   .menu .header1 > [class*="col-"] { position: static; }
@@ -42,11 +43,13 @@
   .menu .navbar-collapse { border: 0; box-shadow: none; }
   .menu .navbar-collapse.in { border-top: 1px solid #f0f0f0; margin-top: 12px; padding: 5px 0 12px; background-color: #fff; }
   .menu nav ul { width: 100%; }
-  .menu nav li { display: block; width: 100%; text-align: center; }
+  .menu nav li { display: block; width: 100%; margin: 0; text-align: center; }
   .menu nav li a { display: block; padding: 12px 15px; margin: 0; font-size: 16px; text-align: center; border-bottom: 1px solid #f2f2f2; }
   .menu nav li a.active { margin-left: 0; }
   .menu nav li a.button { display: inline-block !important; float: none !important; width: auto; margin: 12px auto 0; padding: 10px 25px; border-bottom: 0; color: #fff; }
   .menu nav li:last-child a { border-bottom: 0; }
+}
+@media (max-width: 767px) {
   section .row > h2, section .row > h3, section .row > p { padding-left: 15px; padding-right: 15px; }
   section.slide { padding: 80px 0; }
   section.slide h1 { font-size: 30px; }
@@ -163,7 +166,7 @@ html, body { overflow-x: hidden; }
 
 /* ---- mobile menu: dropdown expands in place instead of covering the
    items below it (bootstrap only does this for .navbar-nav) ---- */
-@media (max-width: 767px) {
+@media (max-width: 991px) {
   header nav ul.menu-top .dropdown-menu { position: static; float: none; width: auto; margin: 0;
     border: 0; box-shadow: none; background: transparent; padding: 0 0 5px 15px; }
   /* bootstrap caps the open menu at 340px (6 links need ~400): use the
@@ -210,6 +213,9 @@ html, body { overflow-x: hidden; }
 .form-consent .checkbox input[type="checkbox"] { margin-top: 3px; }
 .recaptcha-field { display: flex; justify-content: center; margin: 5px 0 10px; }
 .recaptcha-field .g-recaptcha { transform-origin: 50% 0; }
+/* reCAPTCHA loads lazily: keep its 78px until it has rendered, or the submit
+   button below it jumps down just as the visitor reaches for it */
+.recaptcha-field .g-recaptcha:not([data-widget-id]) { min-height: 78px; }
 .form-response { font-family: Roboto, sans-serif; font-size: 14px; line-height: 1.5; }
 .form-response:empty { display: none; }
 .form-response.error { color: #c0392b; margin: 5px 0 10px; }
@@ -273,8 +279,8 @@ footer .footer-logo { width: 120px; }
   .contact-aside { margin-top: 30px; }
 }
 
-/* ---- header, phone: show the logo (left) next to the menu button ---- */
-@media (max-width: 767px) {
+/* ---- header, phone + tablet: the logo (left) next to the menu button ---- */
+@media (max-width: 991px) {
   header .menu { padding: 8px 0; min-height: 0; }
   /* z-index: the full-width menu column comes next in the markup and would
      otherwise sit on top of the logo and swallow its taps */
@@ -282,13 +288,27 @@ footer .footer-logo { width: 120px; }
   header .menu .row > .hidden-xs:first-child img { width: 170px; max-width: 100%; padding-top: 6px; }
   header .menu .navbar-toggle { margin-right: 0; }
   header .menu .navbar-collapse { clear: both; }
+  /* the theme's item margin (#bs-example-navbar-collapse-1 li { margin: 0
+     10px }) pushed the full-width items 20px past the open menu: sideways
+     scroll, text off-centre. Same ID in the selector, or it doesn't win. */
+  header .menu #bs-example-navbar-collapse-1 li { margin: 0; }
 }
 
-/* ---- header, tablet: the 250px logo overlapped the menu and the
-   Instagram icon ran past the screen edge ---- */
+/* ---- header, tablet (768-991px): hamburger menu like on phones (the full
+   menu wrapped on two lines). Bootstrap 3 switches to the full menu from
+   768px: hide the links until the button opens them, and give the menu
+   column the full width under the logo row ---- */
 @media (min-width: 768px) and (max-width: 991px) {
-  header .menu img { width: auto; max-width: 100%; height: auto; }
-  header .menu .social { padding-left: 0; margin: 0; }
+  header .menu .navbar-header { float: none; }
+  header .menu .navbar-toggle { display: block; }
+  header .menu .navbar-collapse.collapse:not(.show) { display: none !important; }
+  header .menu .navbar-collapse.collapse.show { overflow-x: hidden !important; overflow-y: auto !important; }
+  header .menu .row > .col-sm-8 { float: none; width: auto; }
+  /* Instagram icon kept, just left of the menu button */
+  header .menu .row { position: relative; }
+  header .menu .row > .col-sm-1 { position: absolute; top: 15px; right: 75px; width: auto; height: 34px;
+    display: flex; align-items: center; z-index: 3; }
+  header .menu .row > .col-sm-1 .social, header .menu .row > .col-sm-1 .social li { margin: 0; padding: 0; line-height: 1; }
 }
 
 /* ---- performance: lighter backgrounds (same pictures) ---- */
@@ -297,8 +317,6 @@ footer .footer-logo { width: 120px; }
 @media (max-width: 767px) {
   .bandeau { background-image: url(../../img/HP_1-mobile.jpg); }
 }
-/* gallery background: the 32-bit PNG had no transparency — same image as JPEG */
-section.one.realisation { background-image: url(../../img/reabg.jpg); }
 
 /* ---- 404 + "message envoyé" (generated pages): the same photo banner as
    the other inner pages instead of an unstyled title ---- */
@@ -338,15 +356,82 @@ footer p { text-align: left; }
   header .menu nav ul { display: flex; flex-wrap: nowrap; justify-content: center; }
   header .menu nav ul li { flex: 0 0 auto; white-space: nowrap; }
 }
-@media (min-width: 1280px) and (max-width: 1365px) {
-  header .menu nav ul li { margin: 0 4px; }
-}
-@media (min-width: 992px) and (max-width: 1279px) {
-  header .menu nav ul li { margin: 0 2px; }
-}
 @media (min-width: 992px) and (max-width: 1199px) {
   header .menu nav ul li a { font-size: 13px; padding: 5px 4px; }
 }
 
 /* ---- a phone number never splits across two lines ---- */
 a[href^="tel:"] { white-space: nowrap; }
+
+/* ---- pop-ups (RGPD info on the forms). The theme CSS is Bootstrap 3, the
+   script Bootstrap 4: BS4 marks an open modal ".show", BS3 CSS only knows
+   ".in" — the dialog stayed shifted 25% up (cut off at the top) and the
+   backdrop transparent. Also centred in the screen (scrolls if taller). ---- */
+.fade.show { opacity: 1; }
+.modal.fade.show .modal-dialog { -webkit-transform: none; transform: none; }
+.modal-backdrop.fade.show { opacity: .5; }
+.modal-dialog { display: flex; align-items: center; min-height: calc(100% - 20px); }
+.modal-content { width: 100%; }
+@media (min-width: 768px) {
+  .modal-dialog { min-height: calc(100% - 60px); }
+}
+#modal-rgpd .modal-body { color: #333; font-size: 15px; line-height: 1.6; text-align: left; padding: 25px; }
+#modal-rgpd .modal-footer { text-align: center; }
+#modal-rgpd .modal-footer .form-group { margin: 0; }
+/* the theme makes every link white (global.css: a { color: white }) */
+#modal-rgpd a { color: #347343; font-weight: 500; text-decoration: underline; overflow-wrap: anywhere; }
+#modal-rgpd a:hover, #modal-rgpd a:focus { color: #24512e; }
+.info-rgpd-link, .info-rgpd-link:hover, .info-rgpd-link:focus { color: #347343; }
+#modal-rgpd .modal-footer .btn { background-color: #347343; border-color: #347343; color: #fff; padding: 8px 28px; }
+#modal-rgpd .modal-footer .btn:hover, #modal-rgpd .modal-footer .btn:focus { background-color: #24512e; border-color: #24512e; }
+
+/* ---- forms: "Envoyer" in white on the green button everywhere (contact and
+   devis printed it #333 on green; the home one already white) ---- */
+.contact_content-form .btn-form, .contact_content-form .btn-form:hover,
+.contact_content-form .btn-form:focus { color: #fff; }
+
+/* ---- accueil "Nos prestations en Essonne": the theme fixed every card at
+   750px, so on narrower screens (iPad Pro 1032px...) the longer texts and
+   their "En savoir +" buttons spilled over the next row. Cards now grow with
+   their text. The six cards form one grid: 3 per row on desktop, 2 per row
+   on tablets (768-991px), 1 per row on phones. Cards on the same line share
+   one height (at least the original 750px on desktop) and every button sits
+   at the bottom, aligned across the line. ---- */
+.services .box1 { height: auto; justify-content: flex-start; padding-bottom: 30px; }
+.services .box1 .nopadding2, .services .box1 .nopadding3 { margin-bottom: 0; }
+.services .box1 > .text-center:last-child { margin-top: auto; padding-top: 25px; }
+/* same title-to-text gap on every card: the theme's margins collapse in the
+   cards whose title shares a wrapper with the text (19px) but add up in the
+   others (33px) */
+.services-cards .box1 h3 { margin-bottom: 0; }
+.services-cards .box1 p { margin-top: 22px; }
+@media (min-width: 768px) {
+  .services-cards { display: flex; flex-wrap: wrap; }
+  .services-cards:before, .services-cards:after { content: none; }
+  .services-cards > [class*="col-"] { float: none; display: flex; }
+  .services-cards .box1 { width: 100%; margin-bottom: 30px; }
+}
+@media (min-width: 992px) {
+  .services-cards .box1 { min-height: 750px; }
+}
+@media (max-width: 767px) {
+  .services-cards .box1 { margin-bottom: 20px; }
+}
+/* ---- accueil "Nos avantages": the 3 cards were col-sm-5, so on tablets two
+   sat side by side and the third alone under the first, touching it. They now
+   stack full width below 992px with a gap, and the buttons sit at the bottom
+   of their card (aligned across the row on desktop) instead of being pushed
+   down by <br> spacers. ---- */
+.avantages-cards .card > p { margin-bottom: 30px; }
+.avantages-cards .card > .button2 { margin-top: auto; align-self: center; }
+/* the card's align-items:flex-start shrank the titles to their text, so a
+   short title sat on the left above its centred underline */
+.avantages-cards .card > h3 { align-self: stretch; }
+@media (min-width: 768px) and (max-width: 991px) {
+  section.one.cta-devis .avantages-cards .card { margin-bottom: 30px; padding: 30px 30px 40px; }
+  section.one.cta-devis .avantages-cards > div:last-child .card { margin-bottom: 0; }
+}
+
+/* titles of the green cards: #333 on green, their underline green on green */
+.services .bgPrimary h3, .services .bgTertiary h3 { color: #fff; }
+.services .bgPrimary h3:after, .services .bgTertiary h3:after { background-color: #fff; }
